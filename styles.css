@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tahoma', 'Arial', sans-serif;
+    background-color: #111;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* Welcome Screen */
+.welcome-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.welcome-container {
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+}
+
+.flag-icon {
+    font-size: 80px;
+    margin-bottom: 30px;
+}
+
+.welcome-title {
+    font-size: 48px;
+    margin-bottom: 40px;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.welcome-btn {
+    padding: 15px 40px;
+    font-size: 20px;
+    background-color: #ffd700;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.welcome-btn:hover {
+    background-color: #ffed4e;
+    transform: scale(1.05);
+}
+
+.watermark {
+    margin-top: 60px;
+    font-size: 12px;
+    color: #888;
+}
+
+/* Main Website */
+.main-website {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #1a1a1a;
+    border-bottom: 2px solid #ffd700;
+    gap: 20px;
+}
+
+.header-right, .header-left, .header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.header-right {
+    justify-content: flex-end;
+}
+
+.header-left {
+    justify-content: flex-start;
+}
+
+.btn-icon {
+    padding: 10px 20px;
+    background-color: #ffd700;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-icon:hover {
+    background-color: #ffed4e;
+    transform: scale(1.05);
+}
+
+.search-box {
+    padding: 10px 20px;
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid #ffd700;
+    border-radius: 5px;
+    background-color: #222;
+    color: #fff;
+    font-size: 16px;
+    text-align: right;
+}
+
+.search-box::placeholder {
+    color: #888;
+}
+
+.search-box:focus {
+    outline: none;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.martyrs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    width: 100%;
+}
+
+.martyr-card {
+    background-color: #222;
+    border: 3px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.martyr-card:hover {
+    border-color: #ffd700;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.martyr-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.martyr-card h3 {
+    padding: 20px;
+    color: #ffd700;
+    font-size: 18px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    margin: 10% auto;
+    padding: 30px;
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    color: #ffd700;
+    float: left;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #ffed4e;
+}
+
+/* Martyr Profile */
+.martyr-profile {
+    text-align: right;
+}
+
+.martyr-profile img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.martyr-profile h2 {
+    color: #ffd700;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.martyr-profile p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.martyr-profile strong {
+    color: #ffd700;
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="tel"],
+textarea {
+    padding: 12px;
+    border: 2px solid #ffd700;
+    border-radius: 5px;
+    background-color: #222;
+    color: #fff;
+    font-family: 'Tahoma', 'Arial', sans-serif;
+    font-size: 14px;
+    text-align: right;
+}
+
+input[type="text"]::placeholder,
+input[type="date"]::placeholder,
+input[type="tel"]::placeholder,
+textarea::placeholder {
+    color: #888;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+form button {
+    padding: 12px;
+    background-color: #ffd700;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+form button:hover {
+    background-color: #ffed4e;
+    transform: scale(1.05);
+}
+
+/* Settings */
+.settings-content {
+    text-align: right;
+}
+
+.settings-content button {
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    background-color: #ffd700;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.settings-content button:hover {
+    background-color: #ffed4e;
+}
+
+.settings-content h3 {
+    color: #ffd700;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.settings-content p {
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a;
+    padding: 20px;
+    text-align: center;
+    border-top: 2px solid #ffd700;
+    color: #888;
+    font-size: 14px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .header-right, .header-left, .header-center {
+        width: 100%;
+    }
+
+    .martyrs-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 20% auto;
+    }
+
+    .welcome-title {
+        font-size: 36px;
+    }
+
+    .martyr-profile h2 {
+        font-size: 24px;
+    }
+}
